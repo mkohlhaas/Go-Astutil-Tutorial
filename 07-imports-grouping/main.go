@@ -52,7 +52,7 @@ func main() {
 	fmt.Print(src)
 
 	groups := astutil.Imports(fset, f)
-	fmt.Printf("Imports(fset, f) -> %d groups\n", len(groups))
+	fmt.Printf("Imports(fset, f) -> %d groups\n", len(groups)) // 4 groups
 	for i, group := range groups {
 		fmt.Printf("group %d:\n", i)
 		for _, spec := range group {

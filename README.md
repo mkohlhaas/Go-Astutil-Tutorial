@@ -58,8 +58,8 @@ for d in [0-9][0-9]-*; do echo "== $d"; go run "./$d"; done
 ```
 
 The `Makefile` wraps these commands: `make run` runs all steps,
-`make step STEP=03-delete-import` runs one, `make check` runs `fmtcheck`,
-`vet`, `build`, and `test`, and `make help` lists all targets.
+`make run-03-delete-import` runs one, `make check` runs `fmtcheck`, `vet`,
+`build`, and `test`, and `make help` lists all targets.
 
 `go.mod` pins `golang.org/x/tools v0.54.0`. Every example uses the same basic
 pipeline:

@@ -1,13 +1,16 @@
 GO ?= go
 STEPS := $(patsubst %/,%,$(sort $(wildcard [0-9][0-9]-*)))
+RUN_TARGETS := $(addprefix run-,$(STEPS))
 
 .DEFAULT_GOAL := help
 
-.PHONY: help build vet test fmt fmtcheck check run step clean
+.PHONY: help build vet test fmt fmtcheck check run clean $(RUN_TARGETS)
 
 help: ## Show available targets
-	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) \
-		| awk 'BEGIN {FS = ":.*?## "} {printf "  %-14s %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z0-9_%-]+:.*?## ' $(MAKEFILE_LIST) \
+		| awk 'BEGIN {FS = ":.*?## "} {printf "  %-24s %s\n", $$1, $$2}'
+	@echo "  run-<step>              Run one step (e.g. make run-01-add-import)"
+	@echo "  steps:                  $(STEPS)"
 
 build: ## Build all steps
 	$(GO) build ./...
@@ -30,11 +33,8 @@ check: fmtcheck vet build test ## Run all checks
 run: ## Run every step in order
 	@for d in $(STEPS); do echo "===== $$d ====="; $(GO) run ./$$d || exit 1; done
 
-step: ## Run one step: make step STEP=03-delete-import
-	@if [ -z "$(STEP)" ] || [ ! -d "$(STEP)" ]; then \
-		echo "usage: make step STEP=<directory> (e.g. 03-delete-import)"; exit 1; \
-	fi
-	$(GO) run ./$(STEP)
+$(RUN_TARGETS): run-%: ## Run one step (e.g. make run-01-add-import)
+	$(GO) run ./$*
 
 clean: ## Remove Go build/test artifacts
 	$(GO) clean ./...

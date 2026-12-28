@@ -36,16 +36,16 @@ func main() {
 	fmt.Print(src)
 
 	fmt.Println("AddNamedImport(fset, f, \"pathpkg\", \"path\") ->",
-		astutil.AddNamedImport(fset, f, "pathpkg", "path"))
+		astutil.AddNamedImport(fset, f, "pathpkg", "path")) // true
 	fmt.Println("AddNamedImport(fset, f, \"pathpkg\", \"path\") again ->",
-		astutil.AddNamedImport(fset, f, "pathpkg", "path"))
+		astutil.AddNamedImport(fset, f, "pathpkg", "path")) // false
 	fmt.Println("AddNamedImport(fset, f, \"_\", \"net/http/pprof\") ->",
-		astutil.AddNamedImport(fset, f, "_", "net/http/pprof"))
+		astutil.AddNamedImport(fset, f, "_", "net/http/pprof")) // true
 	fmt.Println("AddNamedImport(fset, f, \".\", \"math\") ->",
-		astutil.AddNamedImport(fset, f, ".", "math"))
+		astutil.AddNamedImport(fset, f, ".", "math")) // true
 	// Same path, different name: considered a distinct import.
 	fmt.Println("AddNamedImport(fset, f, \"\", \"path\") ->",
-		astutil.AddNamedImport(fset, f, "", "path"))
+		astutil.AddNamedImport(fset, f, "", "path")) // true
 
 	var buf bytes.Buffer
 	if err := format.Node(&buf, fset, f); err != nil {

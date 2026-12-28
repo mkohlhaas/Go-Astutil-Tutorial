@@ -58,7 +58,7 @@ func main() {
 		"fmt", "log", "net/http/pprof", "math", "path", "strings", "os",
 	} {
 		fmt.Printf("UsesImport(f, %q) -> %v\n", path, astutil.UsesImport(f, path))
-	}
+	} // true false true true true true false
 
 	shadowFile, err := parser.ParseFile(fset, "shadow.go", shadowed, 0)
 	if err != nil {
@@ -66,7 +66,7 @@ func main() {
 	}
 	fmt.Println("--- shadowed name ---")
 	fmt.Print(shadowed)
-	fmt.Println("UsesImport(shadowFile, \"fmt\") ->", astutil.UsesImport(shadowFile, "fmt"))
+	fmt.Println("UsesImport(shadowFile, \"fmt\") ->", astutil.UsesImport(shadowFile, "fmt")) // false
 
 	// With SkipObjectResolution, f.Scope is nil and UsesImport panics.
 	noObjects, err := parser.ParseFile(fset, "skip.go", src, parser.SkipObjectResolution)
@@ -80,6 +80,6 @@ func main() {
 				fmt.Println("panic:", r)
 			}
 		}()
-		astutil.UsesImport(noObjects, "fmt")
+		astutil.UsesImport(noObjects, "fmt") // panics
 	}()
 }

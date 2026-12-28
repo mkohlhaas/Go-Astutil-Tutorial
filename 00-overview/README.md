@@ -39,10 +39,6 @@ make run-00-overview
 Expected output:
 
 ```text
-main
-main
-fmt
-Println
 --- input ---
 package main
 

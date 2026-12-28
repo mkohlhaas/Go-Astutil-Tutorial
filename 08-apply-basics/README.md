@@ -34,7 +34,7 @@ The example shows three runs on the same source: a full pre/post walk, pruning
 both `AssignStmt` subtrees from `pre`, and aborting at the first `*ast.BasicLit`
 from `post`.
 
-Run: `go run ./08-apply-basics`
+Run: `make run-08-apply-basics`
 
 ```text
 --- input ---

@@ -28,7 +28,7 @@ Behavior to notice:
   just `*ast.File`, `exact=false`).
 - The path is never empty.
 
-Run: `go run ./13-path-enclosing-interval`
+Run: `make run-13-path-enclosing-interval`
 
 ```text
 --- input ---

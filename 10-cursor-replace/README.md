@@ -21,7 +21,7 @@ Key behaviors:
   using the surrounding positions. For complex edits, you may need to set
   positions or rely on `format.Node`/`go/printer` to place them.
 
-Run: `go run ./10-cursor-replace`
+Run: `make run-10-cursor-replace`
 
 ```text
 --- input ---

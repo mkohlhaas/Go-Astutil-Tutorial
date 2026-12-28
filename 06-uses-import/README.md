@@ -30,7 +30,7 @@ Consequences shown in the example:
 `UsesImport` is not a substitute for `go/types`; it is what tools like
 `goimports` use for a fast syntactic check.
 
-Run: `go run ./06-uses-import`
+Run: `make run-06-uses-import`
 
 ```text
 --- input ---

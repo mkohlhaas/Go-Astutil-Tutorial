@@ -18,7 +18,7 @@ What to notice:
   up, and `fset` line information is adjusted so `format.Node` does not leave
   a blank-line hole.
 
-Run: `go run ./04-delete-named-import`
+Run: `make run-04-delete-named-import`
 
 ```text
 --- input ---

@@ -21,7 +21,7 @@ What to notice:
 - It only updates the AST. It does not check whether `fmt` is used, nor does
   it sort imports; `format.Node` does the formatting for you.
 
-Run: `go run ./01-add-import`
+Run: `make run-01-add-import`
 
 ```text
 --- input ---

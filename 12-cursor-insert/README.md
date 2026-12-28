@@ -22,7 +22,7 @@ Key behaviors:
 - As with `Replace`, inserted nodes carry zero `token.Pos` values;
   `format.Node` formats them in place.
 
-Run: `go run ./12-cursor-insert`
+Run: `make run-12-cursor-insert`
 
 ```text
 --- input ---

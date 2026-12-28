@@ -22,7 +22,7 @@ Key behaviors:
   the two `println` calls). Import deletion uses `fset.File(...).MergeLine`
   for this; `Cursor.Delete` does not.
 
-Run: `go run ./11-cursor-delete`
+Run: `make run-11-cursor-delete`
 
 ```text
 --- input ---

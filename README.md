@@ -51,15 +51,14 @@ describe nodes in human-readable form (the basis of editor tooling).
 From this directory:
 
 ```sh
-go run ./00-overview
-go run ./01-add-import
-# ... or run every step in order
-for d in [0-9][0-9]-*; do echo "== $d"; go run "./$d"; done
+make help                     # list all targets and steps
+make run                      # run every step in order
+make run-00-overview          # run a single step
+make run-03-delete-import
+make check                    # fmtcheck, vet, build, and test
 ```
 
-The `Makefile` wraps these commands: `make run` runs all steps,
-`make run-03-delete-import` runs one, `make check` runs `fmtcheck`, `vet`,
-`build`, and `test`, and `make help` lists all targets.
+`make run-<step>` accepts any step name from the list in `make help`.
 
 `go.mod` pins `golang.org/x/tools v0.54.0`. Every example uses the same basic
 pipeline:
@@ -78,8 +77,8 @@ keeps import positions and comments consistent with the edits `astutil` makes.
 ## Go version
 
 Verified with the installed Go 1.27.5 (`go1.27.5-X:nodwarf5 linux/amd64`):
-`go build ./...`, `go vet ./...`, and all 16 `go run ./NN-*` programs succeed,
-and each step's actual output matches the expected output in its `README.md`.
+`make check` succeeds and `make run` executes all 16 steps with output
+matching each step's `README.md`.
 
 `go.mod` declares `go 1.26.0` because `golang.org/x/tools v0.54.0` itself
 requires Go 1.26.0. Go 1.26.x and newer — including 1.27.5 — build with no

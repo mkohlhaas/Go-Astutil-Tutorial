@@ -31,7 +31,7 @@ This example uses `astutil.Apply` only to count `*ast.Ident` nodes, without
 modifying the tree. Run it with:
 
 ```sh
-go run ./00-overview
+make run-00-overview
 ```
 
 Expected output:

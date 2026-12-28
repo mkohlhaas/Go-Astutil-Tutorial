@@ -18,7 +18,7 @@ expressions appear as `*ast.ParenExpr` wrappers, so pattern-matching code often
 calls `ast.Unparen` before checking whether an expression is a `*ast.BinaryExpr`
 or `*ast.CallExpr`.
 
-Run: `go run ./15-unparen`
+Run: `make run-15-unparen`
 
 ```text
 --- input ---

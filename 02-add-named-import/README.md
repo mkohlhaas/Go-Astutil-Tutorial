@@ -23,7 +23,7 @@ What to notice:
 - Repeating the same `(name, path)` returns `false`.
 - Like `AddImport`, it uses `fset` for placement and merges import declarations.
 
-Run: `go run ./02-add-named-import`
+Run: `make run-02-add-named-import`
 
 ```text
 --- input ---

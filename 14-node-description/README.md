@@ -17,7 +17,7 @@ The descriptions are generic by design: `NodeDescription` uses only the
 concrete node type, not the surrounding path, so an `*ast.Field` is described
 the same whether it is a struct field, parameter, or method.
 
-Run: `go run ./14-node-description`
+Run: `make run-14-node-description`
 
 ```text
 --- input ---

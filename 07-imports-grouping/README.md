@@ -23,7 +23,7 @@ when choosing where to insert a new import (step 01).
 
 `Imports` is read-only: it never changes the AST.
 
-Run: `go run ./07-imports-grouping`
+Run: `make run-07-imports-grouping`
 
 ```text
 --- input ---

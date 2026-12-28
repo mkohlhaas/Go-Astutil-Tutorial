@@ -20,7 +20,7 @@ What to notice:
 - `fset` is used to clean up blank-line holes and trailing comments attached
   to deleted specs.
 
-Run: `go run ./03-delete-import`
+Run: `make run-03-delete-import`
 
 ```text
 --- input ---

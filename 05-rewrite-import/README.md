@@ -20,7 +20,7 @@ What to notice:
 - Rewriting does not touch identifier usages in the code; renaming a package
   requires a separate AST rewrite (see steps 08–12).
 
-Run: `go run ./05-rewrite-import`
+Run: `make run-05-rewrite-import`
 
 ```text
 --- input ---

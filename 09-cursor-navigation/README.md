@@ -29,7 +29,7 @@ Special cases to know:
 - Traversal order follows struct field order: for `FuncDecl` it visits `Name`,
   then `Type`, then `Body`.
 
-Run: `go run ./09-cursor-navigation`
+Run: `make run-09-cursor-navigation`
 
 ```text
 --- input ---

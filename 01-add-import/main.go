@@ -39,11 +39,11 @@ func main() {
 	fmt.Print(src)
 
 	added := astutil.AddImport(fset, f, "fmt")
-	fmt.Println("AddImport(fset, f, \"fmt\") ->", added)
+	fmt.Println("AddImport(fset, f, \"fmt\") ->", added) // true
 
 	// Calling it again is a no-op: the import already exists.
 	addedAgain := astutil.AddImport(fset, f, "fmt")
-	fmt.Println("AddImport(fset, f, \"fmt\") again ->", addedAgain)
+	fmt.Println("AddImport(fset, f, \"fmt\") again ->", addedAgain) // false
 
 	var buf bytes.Buffer
 	if err := format.Node(&buf, fset, f); err != nil {

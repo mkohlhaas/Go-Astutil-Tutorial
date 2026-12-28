@@ -42,11 +42,11 @@ func main() {
 	fmt.Println("--- input ---")
 	fmt.Print(src)
 
-	fmt.Println("DeleteImport(fset, f, \"log\") ->", astutil.DeleteImport(fset, f, "log"))
-	fmt.Println("DeleteImport(fset, f, \"log\") again ->", astutil.DeleteImport(fset, f, "log"))
+	fmt.Println("DeleteImport(fset, f, \"log\") ->", astutil.DeleteImport(fset, f, "log"))       // true
+	fmt.Println("DeleteImport(fset, f, \"log\") again ->", astutil.DeleteImport(fset, f, "log")) // false
 	// "_ \"net/http/pprof\"" has a name, so DeleteImport does not touch it.
 	fmt.Println("DeleteImport(fset, f, \"net/http/pprof\") ->",
-		astutil.DeleteImport(fset, f, "net/http/pprof"))
+		astutil.DeleteImport(fset, f, "net/http/pprof")) // false
 
 	var buf bytes.Buffer
 	if err := format.Node(&buf, fset, f); err != nil {

@@ -41,13 +41,13 @@ func main() {
 	fmt.Print(src)
 
 	fmt.Println("DeleteNamedImport(fset, f, \"myhttp\", \"net/http\") ->",
-		astutil.DeleteNamedImport(fset, f, "myhttp", "net/http"))
+		astutil.DeleteNamedImport(fset, f, "myhttp", "net/http")) // true
 	fmt.Println("DeleteNamedImport(fset, f, \"_\", \"net/http/pprof\") ->",
-		astutil.DeleteNamedImport(fset, f, "_", "net/http/pprof"))
+		astutil.DeleteNamedImport(fset, f, "_", "net/http/pprof")) // true
 	fmt.Println("DeleteNamedImport(fset, f, \"\", \"net/http\") ->",
-		astutil.DeleteNamedImport(fset, f, "", "net/http"))
+		astutil.DeleteNamedImport(fset, f, "", "net/http")) // true
 	fmt.Println("DeleteNamedImport(fset, f, \"myhttp\", \"net/http\") again ->",
-		astutil.DeleteNamedImport(fset, f, "myhttp", "net/http"))
+		astutil.DeleteNamedImport(fset, f, "myhttp", "net/http")) // false
 
 	var buf bytes.Buffer
 	if err := format.Node(&buf, fset, f); err != nil {

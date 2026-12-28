@@ -46,6 +46,10 @@ describe nodes in human-readable form (the basis of editor tooling).
 ### Chapter 4 — Small helper (15)
 `Unparen`, a thin deprecated wrapper around `go/ast.Unparen`.
 
+See [`API-REFERENCE.md`](API-REFERENCE.md) for a complete inventory of the
+`astutil` functions, types, and `Cursor` methods used in the tutorial, with
+links to the step that demonstrates each one.
+
 ## How to run
 
 From this directory:

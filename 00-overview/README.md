@@ -27,8 +27,10 @@ Two things to remember throughout the tutorial:
 - Printing with `format.Node` (rather than `go/printer.Fprint` directly) keeps
   import declarations and comments tidy after `astutil` has edited them.
 
-This example uses `astutil.Apply` only to count `*ast.Ident` nodes, without
-modifying the tree. Run it with:
+This example uses `astutil.Apply` only to print and count `*ast.Ident` nodes,
+without modifying the tree. Each identifier is printed with `fmt.Println(n)`,
+which works because `*ast.Ident` implements `String()` by returning its name.
+Run it with:
 
 ```sh
 make run-00-overview
@@ -37,6 +39,10 @@ make run-00-overview
 Expected output:
 
 ```text
+main
+main
+fmt
+Println
 --- input ---
 package main
 
@@ -56,5 +62,5 @@ func main() {
 }
 ```
 
-The four identifiers are `main` (the function name), `fmt`, `Println`, and
-`main` (the package name). Next: adding imports.
+The four identifiers, in traversal order, are `main` (the package name),
+`main` (the function name), `fmt`, and `Println`. Next: adding imports.

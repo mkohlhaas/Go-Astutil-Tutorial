@@ -38,7 +38,8 @@ func main() {
 	//    later steps show imports, Cursor edits, and position queries.
 	idents := 0
 	astutil.Apply(f, func(c *astutil.Cursor) bool {
-		if _, ok := c.Node().(*ast.Ident); ok {
+		if n, ok := c.Node().(*ast.Ident); ok {
+			fmt.Println(n)
 			idents++
 		}
 		return true // keep walking

@@ -38,9 +38,9 @@ func main() {
 	fmt.Print(src)
 
 	fmt.Println("RewriteImport(fset, f, \"example.com/old/lib\", \"example.com/new/lib\") ->",
-		astutil.RewriteImport(fset, f, "example.com/old/lib", "example.com/new/lib"))
+		astutil.RewriteImport(fset, f, "example.com/old/lib", "example.com/new/lib")) // true
 	fmt.Println("RewriteImport(fset, f, \"example.com/old/lib\", \"example.com/new/lib\") again ->",
-		astutil.RewriteImport(fset, f, "example.com/old/lib", "example.com/new/lib"))
+		astutil.RewriteImport(fset, f, "example.com/old/lib", "example.com/new/lib")) // false
 
 	var buf bytes.Buffer
 	if err := format.Node(&buf, fset, f); err != nil {

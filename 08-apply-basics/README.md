@@ -79,11 +79,9 @@ post File
   visit BlockStmt
   prune AssignStmt
   prune AssignStmt
---- 3. post returns false (stop the walk) ---
+--- 3. post returns false (stop the walk when encountering BasicLit) ---
   post Ident
   post Ident
-  post FieldList
-  post FuncType
   post Ident
   post BasicLit
   abort traversal

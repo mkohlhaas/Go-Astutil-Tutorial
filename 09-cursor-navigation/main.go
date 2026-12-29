@@ -65,14 +65,15 @@ func main() {
 	fmt.Println("--- cursor navigation ---")
 
 	w := tabwriter.NewWriter(os.Stdout, 0, 0, 2, ' ', 0)
-	fmt.Fprintln(w, "Node\tParent\tName\tIndex\tinvariant")
+	_, _ = fmt.Fprintln(w, "Node\tParent\tName\tIndex\tinvariant")
+	_, _ = fmt.Fprintln(w, "----\t------\t----\t-----\t---------")
 	astutil.Apply(f, func(c *astutil.Cursor) bool {
 		if c.Node() == nil {
 			return true
 		}
-		fmt.Fprintf(w, "%s\t%s\t%s\t%d\t%v\n",
+		_, _ = fmt.Fprintf(w, "%s\t%s\t%s\t%d\t%v\n",
 			shortType(c.Node()), shortType(c.Parent()), c.Name(), c.Index(), invariantOK(c))
 		return true
 	}, nil)
-	w.Flush()
+	_ = w.Flush()
 }

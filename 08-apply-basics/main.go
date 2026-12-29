@@ -68,7 +68,7 @@ func main() {
 		return true
 	})
 
-	fmt.Println("--- 2. pre returns false (prune a subtree) ---")
+	fmt.Println("--- 2. pre returns false (prune a AssignStmt subtree) ---")
 	astutil.Apply(parse(), func(c *astutil.Cursor) bool {
 		if _, ok := c.Node().(*ast.AssignStmt); ok {
 			fmt.Println("  prune", shortType(c.Node()))
@@ -80,16 +80,16 @@ func main() {
 		return true
 	}, nil)
 
-	fmt.Println("--- 3. post returns false (stop the walk) ---")
+	fmt.Println("--- 3. post returns false (stop the walk when encountering BasicLit) ---")
 	f := parse()
 	result := astutil.Apply(f, nil, func(c *astutil.Cursor) bool {
-		if c.Node() == nil {
+		if interesting(c.Node()) {
+			fmt.Println("  post", shortType(c.Node()))
+			if _, ok := c.Node().(*ast.BasicLit); ok {
+				fmt.Println("  abort traversal")
+				return false
+			}
 			return true
-		}
-		fmt.Println("  post", shortType(c.Node()))
-		if _, ok := c.Node().(*ast.BasicLit); ok {
-			fmt.Println("  abort traversal")
-			return false
 		}
 		return true
 	})

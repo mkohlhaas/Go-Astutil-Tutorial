@@ -57,3 +57,17 @@ func (p Point) String() string {
   4: *ast.FuncDecl          -> "function declaration"
   5: *ast.File              -> "source file"
 ```
+
+## Things to try
+
+- Print `NodeDescription` for every node in the path, not just `path[0]`.
+- Compare the description of different literal kinds.
+
+## Exercises
+
+Implement `describeAt`: combine `PathEnclosingInterval` and
+`astutil.NodeDescription` to describe the innermost node at a byte offset. Run:
+
+```sh
+make exercise-14-node-description
+```

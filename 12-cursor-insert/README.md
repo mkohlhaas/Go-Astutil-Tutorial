@@ -46,3 +46,19 @@ func main() {
 calling InsertAfter on (*ast.BlockStmt), index -1
 panic: InsertAfter node not contained in slice
 ```
+
+## Things to try
+
+- Insert after the last statement in the block and inspect the result.
+- Call `InsertBefore` on a single-node field (such as `FuncDecl.Body`) to see
+  the panic.
+
+## Exercises
+
+Implement `insertAfterPrintln`: use `Cursor.InsertAfter` (and `printlnStmt`) to
+insert a `println(msg)` statement after every `println(target)` statement,
+returning the number inserted. Run:
+
+```sh
+make exercise-12-cursor-insert
+```

@@ -56,3 +56,17 @@ group 2:
 group 3:
   "golang.org/x/tools/go/ast/astutil" (line 12)
 ```
+
+## Things to try
+
+- Add another import declaration and observe how `Imports` groups paragraphs.
+- Call `Imports` after `AddImport` and see which group the new import joins.
+
+## Exercises
+
+Implement `flattenImportPaths`: use `astutil.Imports` and `strconv.Unquote` to
+return all imported paths in group order. Run:
+
+```sh
+make exercise-07-imports-grouping
+```

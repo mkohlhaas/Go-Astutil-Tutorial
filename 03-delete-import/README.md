@@ -57,3 +57,18 @@ func main() {
 	fmt.Println("hello")
 }
 ```
+
+## Things to try
+
+- Delete a path that is imported both unnamed and with an alias; observe which
+  one survives.
+- Look at the blank line left behind when an import declaration is removed.
+
+## Exercises
+
+Implement `pruneImports`: call `astutil.DeleteImport` for each path and return
+how many paths reported a deletion. Run:
+
+```sh
+make exercise-03-delete-import
+```

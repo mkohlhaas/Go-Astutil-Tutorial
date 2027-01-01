@@ -7,9 +7,13 @@ tree** (plus a couple of helpers for source positions and parentheses).
 This tutorial walks through **every non-deprecated exported symbol** of the
 package, one concept per directory. Each directory is a small, self-contained
 `main` program with its own `README.md` explaining the API and showing the
-expected output. There are no exercises or solutions — just runnable examples
-to read and run. The two deprecated helpers (`UsesImport` and `Unparen`) are
-covered only as migration notes pointing to `go/types` and `go/ast.Unparen`.
+expected output, plus `exercise.go` / `exercise_test.go` for practice. Exercise
+files use the `exercise` build tag: `make test` skips them until you opt in with
+`make exercises` or `make exercise-<step>` (though `make check` still vets
+them). No solutions are committed; the exercise tests define the expected
+behavior. The two deprecated
+helpers (`UsesImport` and `Unparen`) are covered only as migration notes
+pointing to `go/types` and `go/ast.Unparen`.
 
 ## Layout
 
@@ -64,16 +68,20 @@ make run                      # run every step in order
 make run-00-overview          # run a single step
 make run-03-delete-import
 make check                    # fmtcheck, vet, build, and test (verifies README outputs)
+make exercises                # run all exercise tests
+make exercise-01-add-import   # run one step's exercise tests
 ```
 
-`make run-<step>` accepts any step name from the list in `make help`.
+`make run-<step>` and `make exercise-<step>` accept any step name from the list
+in `make help`.
 
 `go.mod` pins `golang.org/x/tools v0.54.0`. Every example uses the same basic
 pipeline:
 
 ```go
 fset := token.NewFileSet()
-f, err := parser.ParseFile(fset, "sample.go", src, parser.ParseComments)
+f, err := parser.ParseFile(fset, "sample.go", src,
+    parser.ParseComments|parser.SkipObjectResolution)
 // ... call astutil ...
 var buf bytes.Buffer
 format.Node(&buf, fset, f)

@@ -48,3 +48,18 @@ func main() {
 	fmt.Println(oldpkg.Value())
 }
 ```
+
+## Things to try
+
+- Rewrite an import that has a trailing comment and check the comment survives.
+- Rewrite a path that appears twice with different aliases.
+
+## Exercises
+
+Implement `rewriteImportPrefix` in `exercise.go`: collect the distinct imported
+paths starting with `oldPrefix`, then call `astutil.RewriteImport` for each to
+replace the prefix with `newPrefix`. Return the number of changed paths. Run:
+
+```sh
+make exercise-05-rewrite-import
+```

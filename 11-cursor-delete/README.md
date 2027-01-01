@@ -45,3 +45,18 @@ func main() {
 calling Delete on (*ast.BlockStmt), field "Body", index -1
 panic: Delete node not contained in slice
 ```
+
+## Things to try
+
+- Delete the first or last statement in the block and inspect the formatting.
+- Call `Delete` on a node with `Index() < 0` to see the panic message.
+
+## Exercises
+
+Implement `deletePrintlnCalls`: use `Cursor.Delete` to remove every `println`
+statement with the given message, returning the number deleted. Return `false`
+after deleting so the removed node's children are not visited. Run:
+
+```sh
+make exercise-11-cursor-delete
+```

@@ -54,3 +54,19 @@ func main() {
 	fmt.Println("done")
 }
 ```
+
+## Things to try
+
+- Add an import to a file with no import declaration and inspect the declaration
+  `AddImport` creates.
+- Add a path that already exists as a named import and see whether an unaliased
+  duplicate is added.
+
+## Exercises
+
+Implement `ensureImports(fset, f, paths...)`: loop over the paths, call
+`astutil.AddImport`, and return how many calls reported a change. Run:
+
+```sh
+make exercise-01-add-import
+```

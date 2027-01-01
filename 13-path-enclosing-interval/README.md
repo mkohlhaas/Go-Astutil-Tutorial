@@ -71,3 +71,19 @@ spans `:= 1` (multiple children) [45:50) -> exact=false
 blank line between decls [26:27) -> exact=false
   0: *ast.File
 ```
+
+## Things to try
+
+- Query an offset inside a comment or whitespace and inspect the path and
+  `exact`.
+- Compare `exact` for a zero-width interval and a one-byte interval.
+
+## Exercises
+
+Implement `identAt` in `exercise.go`: convert the byte offset with
+`fset.File(f.Package).Pos(offset)`, query `astutil.PathEnclosingInterval`, and
+return the innermost `*ast.Ident` if the path contains one. Run:
+
+```sh
+make exercise-13-path-enclosing-interval
+```

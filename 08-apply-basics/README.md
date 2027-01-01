@@ -89,3 +89,19 @@ post File
   abort traversal
 returned root is the original *ast.File: true
 ```
+
+## Things to try
+
+- Count every node visited by `pre` and compare it with the number of
+  interesting nodes.
+- Return `false` from `post` on a different node type and observe where the
+  walk stops.
+
+## Exercises
+
+Implement `countCallsTo` in `exercise.go`: use `astutil.Apply` to count
+`*ast.CallExpr` nodes whose `Fun` is an `*ast.Ident` with the given name. Run:
+
+```sh
+make exercise-08-apply-basics
+```

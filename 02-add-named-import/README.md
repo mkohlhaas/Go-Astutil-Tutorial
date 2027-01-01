@@ -54,3 +54,18 @@ func main() {
 	fmt.Println(pathpkg.Join("a", "b"))
 }
 ```
+
+## Things to try
+
+- Import the same path under two aliases and inspect the resulting import block.
+- Pass an empty name and confirm it behaves like `AddImport`.
+
+## Exercises
+
+Implement `renameImportAlias` in `exercise.go`: delete the old name/path and add
+the new one only if the old import was present. Renaming to the same name is a
+no-op that returns `false`. Run:
+
+```sh
+make exercise-02-add-named-import
+```

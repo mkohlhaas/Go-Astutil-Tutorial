@@ -62,3 +62,17 @@ func main() {
 
 The four identifiers found are `main` (the package name), `main` (the function
 name), `fmt`, and `Println`. Next: adding imports.
+
+## Things to try
+
+- Add a struct or method to `src` and watch the identifier count change.
+- Print `fset.Position(n.Pos())` for each identifier to see its line and column.
+
+## Exercises
+
+Implement `countIdentifiers` in `exercise.go`: walk the tree and count every
+`*ast.Ident`. Run:
+
+```sh
+make exercise-00-overview
+```

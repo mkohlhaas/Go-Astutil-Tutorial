@@ -68,3 +68,19 @@ func main() {
 }
 status(shadowFile, "fmt") -> unused
 ```
+
+## Things to try
+
+- Introduce a type error in the sample and see how the `Error` callback keeps
+  type checking going so `Info` is still populated.
+- Try a file that imports the same package under two names.
+
+## Exercises
+
+Implement `importInUse` in `exercise.go`: type-check the file with `go/types`
+and report whether the named import is referenced by `types.Info.Uses`. Blank
+imports, dot imports, and missing paths return `false`. Run:
+
+```sh
+make exercise-06-uses-import
+```

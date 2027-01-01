@@ -29,3 +29,19 @@ RHS before: *ast.ParenExpr
 RHS after:  *ast.BinaryExpr
 formatted expression: 1 + 2
 ```
+
+## Things to try
+
+- Wrap an identifier as `(x)` and observe that `ast.Unparen` returns an
+  `*ast.Ident`, not a `*ast.ParenExpr`.
+- Call `ast.Unparen` on an expression with no parentheses and confirm it
+  returns the same node.
+
+## Exercises
+
+Implement `stripAllParens`: use `astutil.Apply` to replace each `*ast.ParenExpr`
+with `ast.Unparen(pe)`, returning how many were replaced. Run:
+
+```sh
+make exercise-15-unparen
+```

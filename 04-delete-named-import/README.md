@@ -52,3 +52,17 @@ func main() {
 
 (The printed body `myhttp.StatusOK` is now broken code — `astutil` edits only
 the AST, leaving it to you to keep references and imports consistent.)
+
+## Things to try
+
+- Delete `myhttp "net/http"` and verify the unnamed `"net/http"` survives.
+- Delete a name/path pair that is not present and confirm nothing changes.
+
+## Exercises
+
+Implement `deleteImports` for a list of `importKey` values using
+`astutil.DeleteNamedImport`, counting how many reported a change. Run:
+
+```sh
+make exercise-04-delete-named-import
+```

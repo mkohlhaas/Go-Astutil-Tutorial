@@ -54,3 +54,18 @@ Ident         ArrayType             Elt     -1     true
 BasicLit      CompositeLit          Elts    0      true
 BasicLit      CompositeLit          Elts    1      true
 ```
+
+## Things to try
+
+- Log `c.Name()` and `c.Index()` for every node and match each row against its
+  parent field.
+- Observe what `Parent`, `Name`, and `Index` return when `c.Node()` is `nil`.
+
+## Exercises
+
+Implement `slotOf` in `exercise.go`: walk with `astutil.Apply`, find `target`,
+and report its parent's concrete type, field name, and index. Run:
+
+```sh
+make exercise-09-cursor-navigation
+```

@@ -42,3 +42,21 @@ func main() {
 	_ = x
 }
 ```
+
+## Things to try
+
+- Replace an `*ast.Ident` instead of a literal and verify that only that node
+  changes (cursor replacement is syntax-only).
+- Return `true` after replacing and watch whether the old node's children are
+  walked.
+
+## Exercises
+
+Implement `replaceIntLits`: replace every `token.INT` literal with value `from`
+by a new literal with value `to` using `Cursor.Replace`, returning the number
+of replacements. Return `false` after replacing so the replacement is not
+walked. Run:
+
+```sh
+make exercise-10-cursor-replace
+```

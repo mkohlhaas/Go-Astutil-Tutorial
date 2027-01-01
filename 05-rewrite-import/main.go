@@ -29,7 +29,7 @@ func main() {
 
 func main() {
 	fset := token.NewFileSet()
-	f, err := parser.ParseFile(fset, "sample.go", src, parser.ParseComments)
+	f, err := parser.ParseFile(fset, "sample.go", src, parser.ParseComments|parser.SkipObjectResolution)
 	if err != nil {
 		panic(err)
 	}

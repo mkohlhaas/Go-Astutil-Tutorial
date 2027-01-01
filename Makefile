@@ -18,7 +18,7 @@ build: ## Build all steps
 vet: ## Run go vet on all steps
 	$(GO) vet ./...
 
-test: ## Run go test on all steps
+test: ## Run go test (includes checking step output against READMEs)
 	$(GO) test ./...
 
 fmt: ## Format all Go files with gofmt

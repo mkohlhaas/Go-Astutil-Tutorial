@@ -1,13 +1,15 @@
 # Step 00 — Overview: the parse → transform → format pipeline
 
 `golang.org/x/tools/go/ast/astutil` is a utility package built on top of the
-standard library's `go/ast`. It adds four groups of features:
+standard library's `go/ast`. It adds three groups of features:
 
 1. **Import editing** — `AddImport`, `AddNamedImport`, `DeleteImport`,
-   `DeleteNamedImport`, `RewriteImport`, `UsesImport`, `Imports`
+   `DeleteNamedImport`, `RewriteImport`, `Imports`
 2. **Tree rewriting** — `Apply`, `ApplyFunc`, `Cursor`
 3. **Source-position queries** — `PathEnclosingInterval`, `NodeDescription`
-4. **Parenthesis removal** — `Unparen`
+
+The two deprecated helpers, `UsesImport` and `Unparen`, are shown only as
+migration notes in favor of `go/types` (step 06) and `go/ast.Unparen` (step 15).
 
 `astutil` never touches files on disk. Every function operates on an `ast.Node`
 you already parsed, so the workflow is always:
@@ -27,9 +29,9 @@ Two things to remember throughout the tutorial:
 - Printing with `format.Node` (rather than `go/printer.Fprint` directly) keeps
   import declarations and comments tidy after `astutil` has edited them.
 
-This example uses `astutil.Apply` only to print and count `*ast.Ident` nodes,
-without modifying the tree. Each identifier is printed with `fmt.Println(n)`,
-which works because `*ast.Ident` implements `String()` by returning its name.
+This example uses `astutil.Apply` only to count `*ast.Ident` nodes, without
+modifying the tree. See [`fileset.md`](fileset.md) for a closer look at how
+`*token.FileSet` turns AST positions into line and column numbers.
 Run it with:
 
 ```sh
@@ -58,5 +60,5 @@ func main() {
 }
 ```
 
-The four identifiers, in traversal order, are `main` (the package name),
-`main` (the function name), `fmt`, and `Println`. Next: adding imports.
+The four identifiers found are `main` (the package name), `main` (the function
+name), `fmt`, and `Println`. Next: adding imports.

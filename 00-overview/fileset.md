@@ -4,7 +4,7 @@ When you pass `fset` into functions in `astutil` (such as `AddImport`, `DeleteIm
 
 ## How It Works
 
-- **Compact Node Positions.** Every node in a Go AST (`ast.Node`) stores its start and end locations as a `token.Pos`, which is just a single integer rather than a bulky struct containing filenames and line numbers.
+- **Compact Node Positions.** Every node in a Go AST (`ast.Node`) stores its start and end locations as a `token.Pos`, which is just a single integer rather than a bulky struct containing filenames, line numbers, and columns.
 - **Shared Address Space.** A `token.FileSet` acts like a virtual address space. As you parse one or more Go files using the same `FileSet`, each file is assigned a non-overlapping range of integers.
 - **Position Resolution.** Calling `fset.Position(node.Pos())` looks up which file owns that integer range and calculates the exact file name, line number, and column number.
 
@@ -22,8 +22,8 @@ package main
 
 import (
 	"fmt"
+	"go/format"
 	"go/parser"
-	"go/printer"
 	"go/token"
 	"os"
 
@@ -39,7 +39,8 @@ func main() {}
 	fset := token.NewFileSet()
 
 	// 2. Parse the source code using that FileSet
-	file, err := parser.ParseFile(fset, "main.go", src, parser.ParseComments)
+	file, err := parser.ParseFile(fset, "main.go", src,
+		parser.ParseComments|parser.SkipObjectResolution)
 	if err != nil {
 		panic(err)
 	}
@@ -47,7 +48,10 @@ func main() {}
 	// 3. Pass both fset and file to astutil
 	astutil.AddImport(fset, file, "fmt")
 
-	// 4. Use fset again when printing the modified AST back to code
-	printer.Fprint(os.Stdout, fset, file)
+	// 4. Use fset again when printing the modified AST back to code.
+	//    format.Node (not go/printer) keeps imports and comments tidy after edits.
+	if err := format.Node(os.Stdout, fset, file); err != nil {
+		panic(err)
+	}
 }
 ```

@@ -29,6 +29,8 @@ Other details:
   replaced. Always assign it back: `f = astutil.Apply(f, ...).(*ast.File)`.
 - `Apply` uses reflection, so it is slower than `ast.Inspect` for read-only
   traversal; use `Apply` when you need `Cursor` edits.
+- See [`ast-traversal.md`](ast-traversal.md) for a worked pre/post traversal
+  trace and AST diagram.
 
 The example shows three runs on the same source: a full pre/post walk, pruning
 both `AssignStmt` subtrees from `pre`, and aborting at the first `*ast.BasicLit`
@@ -71,7 +73,7 @@ pre  File
     post BlockStmt
   post FuncDecl
 post File
---- 2. pre returns false (prune a subtree) ---
+--- 2. pre returns false (prune a AssignStmt subtree) ---
   visit File
   visit Ident
   visit FuncDecl

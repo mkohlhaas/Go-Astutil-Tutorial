@@ -1,8 +1,8 @@
 // Step 11: Cursor.Delete
 //
 // Delete removes the current node from its containing slice. Calling it on a
-// non-slice node panics ("Delete node not contained in slice"). As a special
-// case, deleting a *ast.File removes it from *ast.Package.Files.
+// non-slice node (one where c.Index() < 0) panics with
+// "Delete node not contained in slice".
 package main
 
 import (
@@ -37,7 +37,7 @@ func target(stmt *ast.ExprStmt) bool {
 
 func parse() *ast.File {
 	fset := token.NewFileSet()
-	f, err := parser.ParseFile(fset, "sample.go", src, parser.ParseComments)
+	f, err := parser.ParseFile(fset, "sample.go", src, parser.ParseComments|parser.SkipObjectResolution)
 	if err != nil {
 		panic(err)
 	}
@@ -46,7 +46,7 @@ func parse() *ast.File {
 
 func main() {
 	fset := token.NewFileSet()
-	f, err := parser.ParseFile(fset, "sample.go", src, parser.ParseComments)
+	f, err := parser.ParseFile(fset, "sample.go", src, parser.ParseComments|parser.SkipObjectResolution)
 	if err != nil {
 		panic(err)
 	}

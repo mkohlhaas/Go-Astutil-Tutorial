@@ -4,10 +4,12 @@
 are painful with `go/ast` alone: **managing imports** and **rewriting a syntax
 tree** (plus a couple of helpers for source positions and parentheses).
 
-This tutorial walks through **every exported symbol** of the package, one
-concept per directory. Each directory is a small, self-contained `main` program
-with its own `README.md` explaining the API and showing the expected output.
-There are no exercises or solutions — just runnable examples to read and run.
+This tutorial walks through **every non-deprecated exported symbol** of the
+package, one concept per directory. Each directory is a small, self-contained
+`main` program with its own `README.md` explaining the API and showing the
+expected output. There are no exercises or solutions — just runnable examples
+to read and run. The two deprecated helpers (`UsesImport` and `Unparen`) are
+covered only as migration notes pointing to `go/types` and `go/ast.Unparen`.
 
 ## Layout
 
@@ -19,7 +21,7 @@ There are no exercises or solutions — just runnable examples to read and run.
 | 03 | `03-delete-import` | `DeleteImport` |
 | 04 | `04-delete-named-import` | `DeleteNamedImport` |
 | 05 | `05-rewrite-import` | `RewriteImport` |
-| 06 | `06-uses-import` | `UsesImport` |
+| 06 | `06-uses-import` | Checking import usage with `go/types` (replaces deprecated `UsesImport`) |
 | 07 | `07-imports-grouping` | `Imports` |
 | 08 | `08-apply-basics` | `Apply`, `ApplyFunc` |
 | 09 | `09-cursor-navigation` | `Cursor.Node`, `Parent`, `Name`, `Index` |
@@ -28,12 +30,13 @@ There are no exercises or solutions — just runnable examples to read and run.
 | 12 | `12-cursor-insert` | `Cursor.InsertBefore`, `InsertAfter` |
 | 13 | `13-path-enclosing-interval` | `PathEnclosingInterval` |
 | 14 | `14-node-description` | `NodeDescription` |
-| 15 | `15-unparen` | `Unparen` |
+| 15 | `15-unparen` | `ast.Unparen` (replaces deprecated `astutil.Unparen`) |
 
 ### Chapter 1 — Imports (01–07)
-Adding, naming, deleting, rewriting, checking usage, and grouping imports.
-All of these take a `*token.FileSet` (except `UsesImport`) and a `*ast.File`,
-and return a `bool` telling you whether anything changed (except `Imports`).
+Adding, naming, deleting, rewriting, and grouping imports with `astutil`,
+plus a `go/types` recipe for checking whether an import is used. Steps 01–05
+and 07 take a `*token.FileSet` and a `*ast.File`, and return a `bool` telling
+you whether anything changed (except `Imports`).
 
 ### Chapter 2 — Rewriting a tree (08–12)
 `Apply` walks an AST and hands you a `*Cursor` for each node so you can inspect
@@ -43,8 +46,9 @@ its position in the tree and replace, delete, or insert nodes safely.
 Map a byte/character range back to the chain of AST nodes enclosing it, and
 describe nodes in human-readable form (the basis of editor tooling).
 
-### Chapter 4 — Small helper (15)
-`Unparen`, a thin deprecated wrapper around `go/ast.Unparen`.
+### Chapter 4 — Parenthesis removal (15)
+`go/ast.Unparen`, the standard-library replacement for the deprecated
+`astutil.Unparen`.
 
 See [`API-REFERENCE.md`](API-REFERENCE.md) for a complete inventory of the
 `astutil` functions, types, and `Cursor` methods used in the tutorial, with
@@ -59,7 +63,7 @@ make help                     # list all targets and steps
 make run                      # run every step in order
 make run-00-overview          # run a single step
 make run-03-delete-import
-make check                    # fmtcheck, vet, build, and test
+make check                    # fmtcheck, vet, build, and test (verifies README outputs)
 ```
 
 `make run-<step>` accepts any step name from the list in `make help`.

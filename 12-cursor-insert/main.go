@@ -45,7 +45,7 @@ func isTarget(c *astutil.Cursor) bool {
 
 func parse() *ast.File {
 	fset := token.NewFileSet()
-	f, err := parser.ParseFile(fset, "sample.go", src, parser.ParseComments)
+	f, err := parser.ParseFile(fset, "sample.go", src, parser.ParseComments|parser.SkipObjectResolution)
 	if err != nil {
 		panic(err)
 	}
@@ -54,7 +54,7 @@ func parse() *ast.File {
 
 func main() {
 	fset := token.NewFileSet()
-	f, err := parser.ParseFile(fset, "sample.go", src, parser.ParseComments)
+	f, err := parser.ParseFile(fset, "sample.go", src, parser.ParseComments|parser.SkipObjectResolution)
 	if err != nil {
 		panic(err)
 	}

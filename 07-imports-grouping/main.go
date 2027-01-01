@@ -30,7 +30,7 @@ import (
 )
 
 func main() {
-	fmt.Println(log.Flags(), os.Args, a.X, b.Y, astutil.Unparen)
+	fmt.Println(log.Flags(), os.Args, a.X, b.Y, astutil.Apply)
 }
 `
 
@@ -43,7 +43,7 @@ func specString(s *ast.ImportSpec) string {
 
 func main() {
 	fset := token.NewFileSet()
-	f, err := parser.ParseFile(fset, "sample.go", src, parser.ParseComments)
+	f, err := parser.ParseFile(fset, "sample.go", src, parser.ParseComments|parser.SkipObjectResolution)
 	if err != nil {
 		panic(err)
 	}

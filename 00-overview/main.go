@@ -29,7 +29,7 @@ func main() {
 	// 1. Parse. Keep the FileSet: astutil's import functions use it to find
 	//    line/column information when inserting imports in the right place.
 	fset := token.NewFileSet()
-	f, err := parser.ParseFile(fset, "sample.go", src, parser.ParseComments)
+	f, err := parser.ParseFile(fset, "sample.go", src, parser.ParseComments|parser.SkipObjectResolution)
 	if err != nil {
 		panic(err)
 	}

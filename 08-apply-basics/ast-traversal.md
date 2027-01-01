@@ -17,18 +17,18 @@ if x > 0 {
  6.     post BasicLit      // d=2: Exit '0'
  7.   post BinaryExpr      // d=1: Exit condition (x > 0)
  8.   pre BlockStmt        // d=1: Enter body { ... }
- 9.     pre AssignStmt     // d=2: Enter assignment (x + 1 = y)
-10.       pre BinaryExpr   // d=3: Enter LHS[0] (x + 1)
-11.         pre Ident      // d=4: Enter 'x'
-12.         post Ident     // d=4: Exit 'x'
-13.         pre BasicLit   // d=4: Enter '1'
-14.         post BasicLit  // d=4: Exit '1'
-15.       post BinaryExpr  // d=3: Exit LHS[0] (x + 1)
-16.       pre Ident        // d=3: Enter RHS[0] 'y'
-17.       post Ident       // d=3: Exit RHS[0] 'y'
-18.     post AssignStmt    // d=2: Exit assignment
-19.   post BlockStmt       // d=1: Exit body { ... }
-20. post IfStmt            // d=0: Exit if statement
+ 9.     pre AssignStmt     // d=2: Enter assignment (y = x + 1); Lhs is walked before Rhs
+10.       pre Ident        // d=3: Enter Lhs[0] 'y'
+11.       post Ident       // d=3: Exit 'y'
+12.       pre BinaryExpr   // d=3: Enter Rhs[0] (x + 1)
+13.         pre Ident      // d=4: Enter 'x'
+14.         post Ident     // d=4: Exit 'x'
+15.         pre BasicLit   // d=4: Enter '1'
+16.         post BasicLit  // d=4: Exit '1'
+17.       post BinaryExpr  // d=3: Exit Rhs[0] (x + 1)
+18.     post AssignStmt   // d=2: Exit assignment
+19.   post BlockStmt      // d=1: Exit body { ... }
+20. post IfStmt           // d=0: Exit if statement
 ```
 
 **Mermaid AST diagram** showing field relationships:
@@ -66,13 +66,13 @@ graph TD
     Rhs -- "Y" --> RhsY
 
     style If fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#000
-    style Cond fill:#fff3e0,stroke:#f57c00,color:#000
-    style Body fill:#fff3e0,stroke:#f57c00,color:#000
-    style Assign fill:#f3e5f5,stroke:#7b1fa2,color:#000
-    style Rhs fill:#e8f5e9,stroke:#388e3c,color:#000
-    style Lhs fill:#f5f5f5,stroke:#9e9e9e,color:#000
-    style CondX fill:#f5f5f5,stroke:#9e9e9e,color:#000
-    style CondY fill:#f5f5f5,stroke:#9e9e9e,color:#000
-    style RhsX fill:#f5f5f5,stroke:#9e9e9e,color:#000
-    style RhsY fill:#f5f5f5,stroke:#9e9e9e,color:#000
+    style Cond fill:#fff3e0,stroke:#f57c00,stroke-width:2px,color:#000
+    style Body fill:#fff3e0,stroke:#f57c00,stroke-width:2px,color:#000
+    style Assign fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#000
+    style Rhs fill:#e8f5e9,stroke:#388e3c,stroke-width:2px,color:#000
+    style Lhs fill:#f5f5f5,stroke:#9e9e9e,stroke-width:2px,color:#000
+    style CondX fill:#f5f5f5,stroke:#9e9e9e,stroke-width:2px,color:#000
+    style CondY fill:#f5f5f5,stroke:#9e9e9e,stroke-width:2px,color:#000
+    style RhsX fill:#f5f5f5,stroke:#9e9e9e,stroke-width:2px,color:#000
+    style RhsY fill:#f5f5f5,stroke:#9e9e9e,stroke-width:2px,color:#000
 ```

@@ -42,7 +42,7 @@ import (
 )
 
 func main() {
-	fmt.Println(log.Flags(), os.Args, a.X, b.Y, astutil.Unparen)
+	fmt.Println(log.Flags(), os.Args, a.X, b.Y, astutil.Apply)
 }
 Imports(fset, f) -> 4 groups
 group 0:

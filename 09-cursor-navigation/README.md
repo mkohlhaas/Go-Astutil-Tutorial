@@ -21,8 +21,6 @@ Special cases to know:
 
 - For the root `*ast.File`, `Parent()` is an internal dummy wrapper
   `struct{ ast.Node }` with `Name() == "Node"` and `Index() == -1`.
-- For a `*ast.File` inside an `*ast.Package`, `Name()` is the filename (map
-  key) instead of a field name.
 - `Index() >= 0` means the node lives in a slice (`Decls`, `List`, `Specs`,
   `Args`, `Elts`, ...). That is exactly what `Delete`, `InsertBefore`, and
   `InsertAfter` require (steps 11–12).
@@ -40,6 +38,7 @@ func main() {
 }
 --- cursor navigation ---
 Node          Parent                Name    Index  invariant
+----          ------                ----    -----  ---------
 File          *struct { ast.Node }  Node    -1     true
 Ident         File                  Name    -1     true
 FuncDecl      File                  Decls   0      true

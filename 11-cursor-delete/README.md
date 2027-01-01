@@ -12,8 +12,6 @@ Key behaviors:
   when `c.Index() < 0`. The second half of the example calls it on the
   `*ast.BlockStmt` held by `(*ast.FuncDecl).Body` (a single field) and shows
   the panic.
-- **Special case:** if the current node is an `*ast.File`, `Delete` removes it
-  from its parent `*ast.Package.Files` map instead.
 - It adjusts the iterator state so the walk continues with the next element.
   Return `false` from `pre` after deleting so the removed node's children are
   not visited.
